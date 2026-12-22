@@ -1,4 +1,12 @@
-import { EmbedBuilder, TextChannel, ChatInputCommandInteraction, SlashCommandBuilder, PermissionFlagsBits, MessageActionRowComponent, MessageFlags } from 'discord.js';
+import {
+  EmbedBuilder,
+  TextChannel,
+  ChatInputCommandInteraction,
+  SlashCommandBuilder,
+  PermissionFlagsBits,
+  MessageActionRowComponent,
+  MessageFlags,
+} from 'discord.js';
 import { Bot } from '../..';
 import { Command } from '../../interfaces/command';
 import { ChampionshipData, ChampionshipCarClass } from '../../interfaces/simgrid';
@@ -27,7 +35,7 @@ const raceEvent: Command = {
           { name: 'Default', value: 'default' },
           { name: 'USC', value: 'usc' },
           { name: 'FOT', value: 'fot' },
-          { name: 'GT3O', value: 'gt3o' },
+          { name: 'GT3O', value: 'gt3o' }
         )
     )
     .addStringOption((option) =>
@@ -53,10 +61,12 @@ const raceEvent: Command = {
       await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
       const getChampionshipURL = `${APIRequestUrls.getChampionship}${id}`;
-      const data = await fetchData(getChampionshipURL, RequestOptions) as ChampionshipData;
+      const data = (await fetchData(getChampionshipURL, RequestOptions)) as ChampionshipData;
+
+      logger.info(JSON.stringify(data));
 
       const getCarClassDataURL = getChampionshipURL + '/championship_car_classes';
-      const carClassData = await fetchData(getCarClassDataURL, RequestOptions) as ChampionshipCarClass[];
+      const carClassData = (await fetchData(getCarClassDataURL, RequestOptions)) as ChampionshipCarClass[];
 
       const extractedNames = carClassData.map((carClass) => carClass.display_name.split(' - ')[1]);
 
@@ -90,12 +100,12 @@ const raceEvent: Command = {
             inline: false,
           }
         )
-        .setColor(Championships[championshipChoice as keyof typeof Championships].color)
-        if(championshipChoice !== 'default') {
-          championshipEmbed.setThumbnail(Championships[championshipChoice as keyof typeof Championships].thumbnailImage);
-        }
+        .setColor(Championships[championshipChoice as keyof typeof Championships].color);
+      if (championshipChoice !== 'default') {
+        championshipEmbed.setThumbnail(Championships[championshipChoice as keyof typeof Championships].thumbnailImage);
+      }
 
-      if(eventPassword) {
+      if (eventPassword) {
         championshipEmbed.addFields({
           name: 'Server Password',
           value: `${eventPassword}`,
@@ -108,7 +118,7 @@ const raceEvent: Command = {
           value: `${data.results_url}`,
         });
 
-      if(notes) {
+      if (notes) {
         championshipEmbed.addFields({
           name: 'Event Notes',
           value: `${notes}`,
@@ -116,22 +126,23 @@ const raceEvent: Command = {
       }
       await channel?.send({
         embeds: [championshipEmbed],
-        "components": [
+        components: [
           {
-              "type": 1,
-              "components": [
-                  {
-                      "type": 2,
-                      "label": "Register",
-                      "style": 5,
-                      "url": `https://www.thesimgrid.com/user_championships/new?registerable_id=${data.id}&registerable_type=Championship`,
-                  } as MessageActionRowComponent,
-              ]
-          }
-      ]
+            type: 1,
+            components: [
+              {
+                type: 2,
+                label: 'Register',
+                style: 5,
+                url: `https://www.thesimgrid.com/user_championships/new?registerable_id=${data.id}&registerable_type=Championship`,
+              } as MessageActionRowComponent,
+            ],
+          },
+        ],
       });
     } catch (error) {
-      logger.error('Error fetching championship data:', JSON.stringify(error));
+      logger.error('Error fetching championship data:');
+      logger.error(JSON.stringify(error));
       await interaction.editReply('Failed to retrieve championship data. Please try again later.');
     }
   },
