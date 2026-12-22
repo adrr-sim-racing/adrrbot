@@ -9,7 +9,7 @@ import {
 } from 'discord.js';
 import { Bot } from '../..';
 import { Command } from '../../interfaces/command';
-import { ChampionshipData, ChampionshipCarClass } from '../../interfaces/simgrid';
+import { ChampionshipData, ChampionshipCarClass, CarClassData } from '../../interfaces/simgrid';
 import { APIRequestUrls, Championships, RequestOptions } from '../../constants';
 import fetchData from '../../handlers/apiHandler';
 import logger from '../../utils/logger';
@@ -66,9 +66,9 @@ const raceEvent: Command = {
       logger.info(JSON.stringify(data));
 
       const getCarClassDataURL = getChampionshipURL + '/championship_car_classes';
-      const carClassData = (await fetchData(getCarClassDataURL, RequestOptions)) as ChampionshipCarClass[];
+      const carClassData = (await fetchData(getCarClassDataURL, RequestOptions)) as ChampionshipCarClass;
 
-      const extractedNames = carClassData.map((carClass) => carClass.display_name.split(' - ')[1]);
+      const extractedNames = carClassData.data.map((carClass: CarClassData) => carClass.display_name.split(' - ')[1]);
 
       const carClasses = extractedNames.length === 1 ? `${extractedNames[0]}` : `${extractedNames.join(' / ')}`;
       await interaction.editReply({
