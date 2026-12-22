@@ -9,7 +9,7 @@ import {
 } from 'discord.js';
 import { Bot } from '../..';
 import { Command } from '../../interfaces/command';
-import { ChampionshipData, ChampionshipCarClass } from '../../interfaces/simgrid';
+import { ChampionshipData, ChampionshipCarClass, CarClassData } from '../../interfaces/simgrid';
 import { APIRequestUrls, Championships, RequestOptions } from '../../constants';
 import fetchData from '../../handlers/apiHandler';
 import logger from '../../utils/logger';

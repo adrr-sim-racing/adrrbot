@@ -42,11 +42,18 @@ export interface ChampionshipData {
   results_url: string;
 }
 
-export interface ChampionshipCarClass {
+export interface CarClassData {
   id: number;
   display_name: string;
-  championship_id: string;
-  capacity: string;
+  championship_id: number;
+  capacity: number;
+  split_id: number;
+  results_url: string;
+  standings_url: string;
+}
+
+export interface ChampionshipCarClass {
+  data: CarClassData[];
 }
 
 export interface SimGridTeam {
