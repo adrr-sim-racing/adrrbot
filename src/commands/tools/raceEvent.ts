@@ -66,9 +66,12 @@ const raceEvent: Command = {
       logger.info(JSON.stringify(data));
 
       const getCarClassDataURL = getChampionshipURL + '/championship_car_classes';
-      const carClassData = (await fetchData(getCarClassDataURL, RequestOptions)) as ChampionshipCarClass[];
+      const carClassResponse = (await fetchData(getCarClassDataURL, RequestOptions)) as {
+        data: ChampionshipCarClass[];
+        pagination: null;
+      };
 
-      const extractedNames = carClassData.map((carClass) => carClass.display_name.split(' - ')[1]);
+      const extractedNames = carClassResponse.data.map((carClass) => carClass.display_name.split(' - ')[1]);
 
       const carClasses = extractedNames.length === 1 ? `${extractedNames[0]}` : `${extractedNames.join(' / ')}`;
       await interaction.editReply({
